@@ -1,0 +1,391 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="AUREX Automotive Detailing — premium exterior vehicle care across the Mornington Peninsula, Victoria.">
+  <title>AUREX | Automotive Detailing</title>
+  <style>
+    :root{--bg:#090909;--panel:#121212;--panel2:#181715;--gold:#c9ad79;--gold2:#e2d0a9;--cream:#f1eee7;--muted:#aaa69d;--line:rgba(201,173,121,.25);--max:1160px}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--cream);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    button,a{-webkit-tap-highlight-color:transparent}
+    .wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
+    .topline{height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+    header{position:absolute;z-index:5;top:3px;left:0;right:0;border-bottom:1px solid rgba(255,255,255,.08);background:rgba(7,7,7,.55);backdrop-filter:blur(14px)}
+    nav{height:82px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;flex-direction:column;line-height:1}
+    .brand strong{font-size:27px;letter-spacing:.28em;font-weight:500;color:var(--gold2)}
+    .brand small{font-size:9px;letter-spacing:.32em;color:#d5d0c6;margin-top:9px}
+    .navlinks{display:flex;gap:30px;align-items:center;font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:#d0ccc4}
+    .navlinks a:hover{color:var(--gold2)}
+    .navcta{border:1px solid var(--gold);padding:12px 18px;color:var(--gold2)}
+    .hero{min-height:760px;display:flex;align-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 78% 48%,rgba(126,105,70,.2),transparent 34%),linear-gradient(115deg,#080808 0%,#10100f 53%,#050505 100%);padding:150px 0 90px}
+    .hero:before{content:"";position:absolute;right:-7%;top:19%;width:68%;height:58%;border:1px solid rgba(201,173,121,.14);border-radius:50% 48% 44% 52%;transform:skewX(-18deg) rotate(-8deg);box-shadow:0 0 0 28px rgba(201,173,121,.025),0 0 0 70px rgba(201,173,121,.018)}
+    .hero:after{content:"";position:absolute;right:2%;bottom:18%;width:53%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:rotate(-8deg);opacity:.6}
+    .hero-inner{position:relative;z-index:1;max-width:700px}
+    .eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:14px}
+    .eyebrow:before{content:"";width:36px;height:1px;background:var(--gold)}
+    h1{font-size:clamp(58px,10vw,112px);letter-spacing:.16em;font-weight:400;line-height:.98;margin:28px 0 10px;color:#e8e1d4}
+    .hero-sub{font-size:clamp(13px,2vw,17px);letter-spacing:.34em;text-transform:uppercase;color:#bcb7ae}
+    .hero-rule{width:110px;height:1px;background:var(--gold);margin:34px 0}
+    .hero h2{font-size:clamp(20px,3vw,29px);font-weight:400;letter-spacing:.04em;margin:0 0 14px}
+    .hero p{max-width:520px;color:#b8b4ad;font-size:16px}
+    .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+    .btn{display:inline-flex;justify-content:center;align-items:center;padding:15px 23px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--gold);transition:.2s}
+    .btn.primary{background:var(--gold);color:#111}
+    .btn:hover{background:var(--gold2);color:#111;border-color:var(--gold2)}
+    .btn.secondary{color:var(--gold2)}
+    .hero-foot{position:absolute;bottom:34px;left:0;right:0;z-index:1;display:flex;justify-content:space-between;color:#88847d;font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+    section{padding:105px 0}
+    .section-head{max-width:660px;margin-bottom:48px}
+    .kicker{font-size:10px;letter-spacing:.27em;color:var(--gold);text-transform:uppercase}
+    .section-head h2{font-size:clamp(32px,5vw,48px);font-weight:400;line-height:1.15;margin:15px 0}
+    .section-head p{color:var(--muted);margin:0}
+    .services{background:#0e0e0d}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{border:1px solid var(--line);background:linear-gradient(145deg,#171614,#0e0e0e);padding:30px 27px;min-height:330px;display:flex;flex-direction:column}
+    .number{font-size:11px;color:var(--gold);letter-spacing:.2em}
+    .card h3{font-size:22px;font-weight:400;margin:26px 0 10px}
+    .card p{color:#aaa69e;font-size:14px;margin:0 0 22px}
+    .card ul{padding:0;margin:auto 0 0;list-style:none;color:#d0ccc3;font-size:13px}
+    .card li{padding:8px 0;border-top:1px solid rgba(255,255,255,.07)}
+    .card li:before{content:"— ";color:var(--gold)}
+    .price{font-size:38px;line-height:1.1;color:var(--gold2);letter-spacing:.02em;margin:2px 0 14px}
+    .price small{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+    .card.featured{border-color:rgba(201,173,121,.7);background:linear-gradient(145deg,#211d16,#10100f);box-shadow:0 12px 40px rgba(0,0,0,.22)}
+    .pricing-notes{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:22px}
+    .pricing-notes>div{border:1px solid var(--line);padding:20px 22px;background:#11110f}
+    .pricing-notes strong{color:var(--gold2);font-weight:500}
+    .pricing-notes p{font-size:13px;color:var(--muted);margin:8px 0 0}
+    .pricing-notes b{color:var(--cream)}
+    .statement{background:linear-gradient(100deg,#141310,#0a0a09);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .statement-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+    .statement h2{font-size:clamp(32px,5vw,50px);font-weight:400;line-height:1.15;margin:15px 0}
+    .statement p{color:var(--muted)}
+    .values{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+    .value{border-top:1px solid var(--gold);padding-top:15px}
+    .value strong{display:block;font-weight:400;font-size:17px;color:var(--gold2);margin-bottom:6px}
+    .value span{font-size:13px;color:var(--muted)}
+    .process{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+    .step{border-top:1px solid var(--line);padding-top:18px}
+    .step b{color:var(--gold);font-size:11px;letter-spacing:.2em}
+    .step h3{font-size:17px;font-weight:400;margin:12px 0 6px}
+    .step p{font-size:13px;color:var(--muted);margin:0}
+    .contact{background:radial-gradient(ellipse at 50% 100%,rgba(154,125,76,.13),transparent 55%),#10100f;text-align:center;border-top:1px solid var(--line)}
+    .contact .section-head{margin:0 auto 28px}
+    .contact .section-head p{margin:0 auto;max-width:540px}
+    .contact-actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+    .contact-note{font-size:12px;color:#89857d;margin-top:26px}
+    .booking-form{max-width:820px;margin:38px auto 30px;text-align:left;padding:30px;border:1px solid var(--line);background:linear-gradient(145deg,#171614,#0d0d0c)}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .booking-form label{display:flex;flex-direction:column;gap:8px;color:var(--gold2);font-size:11px;letter-spacing:.09em;text-transform:uppercase}
+    .booking-form input,.booking-form select,.booking-form textarea{width:100%;border:1px solid rgba(201,173,121,.28);border-radius:0;background:#090909;color:var(--cream);padding:14px;font:inherit;font-size:14px;letter-spacing:0;outline:none}
+    .booking-form input:focus,.booking-form select:focus,.booking-form textarea:focus{border-color:var(--gold)}
+    .booking-form input,.booking-form select{min-height:49px}
+    .booking-form input[type=date]{color-scheme:dark}
+    .booking-form textarea{resize:vertical}
+    .booking-form .full{grid-column:1/-1}
+    .form-submit{margin-top:24px;cursor:pointer;font:inherit;font-size:11px}
+    .form-footnote{font-size:12px;color:var(--muted);margin:18px 0 0}
+    .booking-form select option{background:#111;color:var(--cream)}
+    footer{border-top:1px solid rgba(255,255,255,.08);padding:30px 0;color:#858078;font-size:11px;letter-spacing:.08em}
+    .footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center}
+    .footbrand{color:var(--gold2);letter-spacing:.25em;font-size:18px}
+    @media(max-width:800px){
+      .form-grid{grid-template-columns:1fr}
+      .booking-form{padding:22px}
+      .navlinks a:not(.navcta){display:none}
+      .hero{min-height:690px}
+      .hero:before{right:-40%;width:110%;opacity:.65}
+      .cards{grid-template-columns:1fr}
+      .card{min-height:0}
+      .pricing-notes{grid-template-columns:1fr}
+      .statement-grid{grid-template-columns:1fr;gap:35px}
+      .process{grid-template-columns:1fr 1fr}
+      .hero-foot span:last-child{display:none}
+    }
+    @media(max-width:480px){
+      .wrap{width:min(var(--max),calc(100% - 34px))}
+      nav{height:72px}
+      .brand strong{font-size:23px}
+      .navcta{padding:10px 12px;font-size:10px}
+      .hero{min-height:660px;padding-top:125px}
+      .hero-sub{letter-spacing:.2em}
+      .hero p{font-size:14px}
+      .hero-foot{font-size:8px}
+      section{padding:76px 0}
+      .process{grid-template-columns:1fr}
+      .values{gap:18px}
+      .footer-inner{align-items:flex-start;flex-direction:column}
+    }
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header>
+    <div class="wrap">
+      <nav aria-label="Main navigation">
+        <a class="brand" href="#home" aria-label="AUREX home">
+          <strong>AUREX</strong>
+          <small>AUTOMOTIVE DETAILING</small>
+        </a>
+        <div class="navlinks">
+          <a href="#services">Services</a>
+          <a href="#approach">Our approach</a>
+          <a href="#our-story">Our story</a>
+          <a class="navcta" href="#booking">Request a booking</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap">
+        <div class="hero-inner">
+          <div class="eyebrow">Mornington Peninsula · Victoria</div>
+          <h1>AUREX</h1>
+          <div class="hero-sub">Automotive detailing</div>
+          <div class="hero-rule"></div>
+          <h2>Excellence in every detail.</h2>
+          <p>Premium exterior vehicle care, delivered with precision, considered techniques and attention to the finer details.</p>
+          <div class="actions">
+            <a class="btn primary" href="#booking">Request a booking</a>
+            <a class="btn secondary" href="#services">Explore services</a>
+          </div>
+        </div>
+      </div>
+      <div class="wrap hero-foot">
+        <span>Premium exterior vehicle care</span>
+        <span>Precision · Quality · Presentation</span>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Our services</div>
+          <h2>Exterior care, elevated.</h2>
+          <p>AUREX focuses exclusively on exterior cleaning and detailing. Choose a service to suit your vehicle's condition and the level of care you're after.</p>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <div class="number">01 / ESSENTIAL</div>
+            <h3>Essential Exterior Wash</h3>
+            <div class="price">$70 <small>AUD · from</small></div>
+            <p>A quality exterior maintenance wash to keep your vehicle fresh and presentable.</p>
+            <ul>
+              <li>Exterior pre-rinse</li>
+              <li>Snow foam pre-wash</li>
+              <li>Safe hand wash and rinse</li>
+              <li>Wheel and tyre cleaning</li>
+              <li>Exterior glass cleaning</li>
+              <li>Microfibre drying</li>
+              <li>Tyre dressing</li>
+            </ul>
+          </article>
+
+          <article class="card featured">
+            <div class="number">02 / SIGNATURE · MOST POPULAR</div>
+            <h3>Signature Exterior Detail</h3>
+            <div class="price">$90 <small>AUD · from</small></div>
+            <p>A more detailed exterior treatment with extra attention to the finishing touches.</p>
+            <ul>
+              <li>Everything in Essential</li>
+              <li>Detailed wheel cleaning</li>
+              <li>Exterior trim detailing</li>
+              <li>Door jamb cleaning</li>
+              <li>Bug and surface grime removal</li>
+              <li>Enhanced exterior finishing</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="number">03 / PREMIUM</div>
+            <h3>Premium Exterior Detail</h3>
+            <div class="price">$120 <small>AUD · from</small></div>
+            <p>Our most comprehensive exterior package, finished with added gloss and spray protection.</p>
+            <ul>
+              <li>Everything in Signature</li>
+              <li>Additional paint preparation</li>
+              <li>Ceramic spray protection</li>
+              <li>Gloss-enhancing finish</li>
+              <li>Water-repellent protection</li>
+              <li>Final exterior inspection</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="pricing-notes">
+          <div>
+            <strong>Vehicle size adjustments</strong>
+            <p>Prices are starting rates for standard-sized vehicles. Allow an additional <b>$15</b> for larger SUVs and <b>$30</b> for large 4WDs, vans and oversized vehicles. Final pricing is confirmed before work begins.</p>
+          </div>
+          <div>
+            <strong>Vehicle condition</strong>
+            <p>Heavily soiled vehicles, excessive mud, stubborn contaminants or additional time requirements may incur an extra charge. We’ll discuss and approve any adjustment with you before starting.</p>
+          </div>
+          <div>
+            <strong>Service area & travel</strong>
+            <p>Our standard mobile service area is <b>Mount Eliza, Mornington, Mount Martha and Safety Beach</b>. Travel to suburbs beyond these locations may be available by arrangement and will incur an additional travel fee, confirmed with you before booking.</p>
+          </div>
+          <div>
+            <strong>Specialist treatments</strong>
+            <p>Paint decontamination and any longer-term ceramic coating services are quoted separately following an assessment. The Premium package includes ceramic spray protection, not a multi-year professional ceramic coating.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="statement" id="approach">
+      <div class="wrap statement-grid">
+        <div>
+          <div class="kicker">The AUREX standard</div>
+          <h2>More than a wash.<br>It's the details.</h2>
+          <p>Every vehicle is different. We take the time to understand its condition and select an appropriate approach, with care for the surfaces and finishes we're working on.</p>
+        </div>
+        <div class="values">
+          <div class="value"><strong>Precision</strong><span>Careful work, including the areas that are easy to overlook.</span></div>
+          <div class="value"><strong>Quality</strong><span>Suitable products and methods chosen for the task.</span></div>
+          <div class="value"><strong>Consistency</strong><span>A considered process from arrival through to final inspection.</span></div>
+          <div class="value"><strong>Respect</strong><span>Professional communication and care for every vehicle.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Our process</div>
+          <h2>A considered finish, every time.</h2>
+          <p>Clear communication and a consistent process help make every booking straightforward.</p>
+        </div>
+        <div class="process">
+          <div class="step"><b>01</b><h3>Enquire</h3><p>Tell us about your vehicle and the service you're interested in.</p></div>
+          <div class="step"><b>02</b><h3>Assessment</h3><p>We'll discuss the vehicle's condition and confirm the service and quote.</p></div>
+          <div class="step"><b>03</b><h3>Detail</h3><p>Your agreed exterior service is carried out with care and attention.</p></div>
+          <div class="step"><b>04</b><h3>Handover</h3><p>We complete a final check before presenting your vehicle.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="statement" id="our-story">
+      <div class="wrap statement-grid">
+        <div>
+          <div class="kicker">Our story</div>
+          <h2>Three years of experience.<br>A new standard.</h2>
+          <p>AUREX is the next step in a journey that began with washing cars and building experience over the past three years. After successfully providing car washing services and developing a passion for quality vehicle presentation, our founder is taking the next step: building AUREX into a professional automotive detailing business.</p>
+          <p>At 17, this is an exciting step into entrepreneurship — bringing together hands-on experience, ambition and a commitment to treating every vehicle with care. The goal is to earn trust one vehicle at a time and grow AUREX through quality work and great customer service.</p>
+        </div>
+        <div class="values">
+          <div class="value"><strong>Three years in the making</strong><span>Built on practical car-washing experience and a genuine interest in automotive care.</span></div>
+          <div class="value"><strong>Young entrepreneur</strong><span>A new business built with ambition, accountability and a willingness to learn.</span></div>
+          <div class="value"><strong>Customer-first</strong><span>Clear quotes, honest communication and care for every vehicle.</span></div>
+          <div class="value"><strong>Growing with purpose</strong><span>Reinvesting in products, equipment and skills as the business develops.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="booking">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Booking requests</div>
+          <h2>Request your AUREX booking.</h2>
+          <p>Tell us a little about your vehicle and preferred appointment. Your request is sent directly to AUREX. We’ll check availability and contact you to confirm the booking and final price. Submitting this form does not automatically confirm an appointment.</p>
+        </div>
+
+        <form class="booking-form" action="https://formsubmit.co/aurex.automotive.detailing@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="New AUREX website booking request">
+          <input type="hidden" name="_template" value="table">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+          <div class="form-grid">
+            <label>Full name
+              <input type="text" name="Customer name" autocomplete="name" required>
+            </label>
+            <label>Phone number
+              <input type="tel" name="Phone number" autocomplete="tel" required>
+            </label>
+            <label>Email address
+              <input type="email" name="Customer email" autocomplete="email" required>
+            </label>
+            <label>Suburb
+              <input type="text" name="Suburb" placeholder="e.g. Mornington" required>
+            </label>
+            <label>Vehicle make and model
+              <input type="text" name="Vehicle" placeholder="e.g. Toyota RAV4" required>
+            </label>
+            <label>Vehicle type
+              <select name="Vehicle type" required>
+                <option value="" disabled selected>Select vehicle type</option>
+                <option>Small car</option>
+                <option>Medium car</option>
+                <option>Large car</option>
+                <option>Large SUV</option>
+                <option>4WD / Van</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label>Service requested
+              <select name="Service requested" required>
+                <option value="" disabled selected>Select a package</option>
+                <option>Essential Exterior Wash — from $70</option>
+                <option>Signature Exterior Detail — from $90</option>
+                <option>Premium Exterior Detail — from $120</option>
+                <option>Not sure — please advise</option>
+              </select>
+            </label>
+            <label>Preferred date
+              <input type="date" name="Preferred date" required>
+            </label>
+            <label>Preferred time
+              <select name="Preferred time" required>
+                <option value="" disabled selected>Select a time</option>
+                <option>Morning (8am–12pm)</option>
+                <option>Afternoon (12pm–5pm)</option>
+                <option>Flexible</option>
+              </select>
+            </label>
+            <label class="full">Anything we should know?
+              <textarea name="Vehicle condition / extra details" rows="4" placeholder="Tell us about the vehicle's condition, heavy dirt, access, or another preferred date."></textarea>
+            </label>
+          </div>
+
+          <button class="btn primary form-submit" type="submit">Send booking request</button>
+          <p class="form-footnote">AUREX will contact you to confirm availability and any applicable price or travel adjustments. No appointment is confirmed until you receive confirmation from AUREX.</p>
+        </form>
+
+        <div class="contact-actions">
+          <a class="btn secondary" href="mailto:aurex.automotive.detailing@gmail.com">Email AUREX</a>
+          <a class="btn secondary" href="https://www.facebook.com/" target="_blank" rel="noopener">Message on Facebook</a>
+        </div>
+        <div class="contact-note">
+          Email: <a href="mailto:aurex.automotive.detailing@gmail.com" style="color:var(--gold2);text-decoration:underline;text-underline-offset:3px">aurex.automotive.detailing@gmail.com</a><br>
+          Standard service area: Mount Eliza, Mornington, Mount Martha and Safety Beach.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div><div class="footbrand">AUREX</div><div>Automotive Detailing</div></div>
+      <div>Mount Eliza · Mornington · Mount Martha · Safety Beach</div>
+      <div>EXCELLENCE IN EVERY DETAIL.</div>
+    </div>
+  </footer>
+
+  <script>
+    const bookingDate = document.querySelector('input[name="Preferred date"]');
+    if (bookingDate) {
+      bookingDate.min = new Date().toLocaleDateString('en-CA');
+    }
+  </script>
+</body>
+</html>
